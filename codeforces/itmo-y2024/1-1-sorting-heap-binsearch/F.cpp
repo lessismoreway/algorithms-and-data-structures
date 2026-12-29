@@ -1,3 +1,28 @@
+// F. Approximate Binary Search
+
+// time limit per test2 seconds
+// memory limit per test256 megabytes
+
+// You are given two arrays. The first array is sorted in nondecreasing order, and the second array contains integer queries. For each query, find an element of the first array closest to it, that is, one with the minimum absolute difference. If there are several such elements, choose the smallest one.
+
+// Input
+// The first line contains two integers n and k (1 ≤ n, k ≤ 105). The second line contains n integers sorted in nondecreasing order. The third line contains k query integers. The absolute value of every number in both arrays does not exceed 2·109.
+
+// Output
+// For each of the k queries, print on a separate line the closest element of the first array. If there are several such elements, print the smallest one.
+
+// Example
+// InputCopy
+// 5 5
+// 1 3 5 7 9
+// 2 4 8 1 6
+// OutputCopy
+// 1
+// 3
+// 7
+// 1
+// 5
+
 #include <iostream>
 #include <vector>
 #include <cstddef>
@@ -30,17 +55,19 @@ int main() {
         int x;
         std::cin >> x;
         
-        const auto it {static_cast<long long>(my_lower_bound(arr.begin(), arr.end(), x))};
+        const auto it {my_lower_bound(arr.begin(), arr.end(), x)};
        
-        long long near{};
+        int near{};
         if (it == arr.begin()) {
             near = *it;
         } else if (it == arr.end()) {
             near = *(it - 1);
         } else {
-            const auto a_r {*it};
-            const auto a_l {*(it - 1)};
-            near = ((x - a_l) >= (a_r - x) ? a_l : a_r);
+            int const a_r {*it};
+            int const a_l {*(it - 1)};
+            long long const d_left {static_cast<long long>(x) - a_l};
+            long long const d_right {static_cast<long long>(a_r) - x};
+            near = (d_left <= d_right ? a_l : a_r);
         }
         std::cout << near << '\n'; 
     }
